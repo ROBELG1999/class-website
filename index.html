@@ -1,134 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Robel — Home</title>
-  <meta name="description" content="Personal site of Robel: street art, manga, games, music. Dark mode, accessibility first.">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-  <!-- ============ HEADER / NAV ============ -->
-  <header class="site-header">
-    <a class="brand" href="index.html">Robel</a>
-
-    <button
-      id="nav-toggle"
-      class="nav-toggle"
-      aria-expanded="false"
-      aria-controls="primary-nav"
-      aria-label="Open navigation menu"
-      type="button">
-      <span class="nav-toggle__bars" aria-hidden="true"></span>
-    </button>
-
-    <nav id="primary-nav" class="primary-nav" aria-label="Main">
-      <ul>
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="exercises.html">Exercises</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main>
-    <!-- ============ HERO ============ -->
-    <section class="hero" aria-labelledby="hero-heading">
-      <h1 id="hero-heading">Robel's Gallery</h1>
-      <p>
-        Street art, manga, games, and music — a personal collection built for
-        <strong>dark mode only</strong> and made to work with keyboard and screen
-        readers.
-      </p>
-    </section>
-
-    <!-- ============ GALLERY ============ -->
-    <section class="gallery" aria-labelledby="gallery-heading">
-      <h2 id="gallery-heading">Interests</h2>
-      <ul>
-        <li>
-          <h3>Street Art</h3>
-          <p>Pixel‑art mosaics, stencils, painted walls.</p>
-        </li>
-        <li>
-          <h3>Manga</h3>
-          <p>Bold black‑and‑white linework, dark stories.</p>
-        </li>
-        <li>
-          <h3>Games &amp; Music</h3>
-          <p>Two ways to relax after a long day.</p>
-        </li>
-      </ul>
-    </section>
-
-    <!-- ============ GITHUB CARD (BONUS API) ============ -->
-    <section id="github-card" aria-labelledby="github-heading">
-      <h2 id="github-heading">Latest from GitHub</h2>
-      <div id="github-content" role="status" aria-live="polite">Loading…</div>
-    </section>
-
-    <!-- ============ CONTACT FORM ============ -->
-    <section id="contact" class="contact" aria-labelledby="contact-heading">
-      <h2 id="contact-heading">Contact</h2>
-
-      <form id="contact-form" novalidate>
-        <div class="field">
-          <label for="name">Name <span aria-hidden="true">*</span></label>
-          <input id="name" name="name" type="text" required aria-required="true"
-                 aria-describedby="name-error" autocomplete="name">
-          <p id="name-error" class="error" role="alert" hidden></p>
-        </div>
-
-        <div class="field">
-          <label for="email">Email <span aria-hidden="true">*</span></label>
-          <input id="email" name="email" type="email" required aria-required="true"
-                 aria-describedby="email-error" autocomplete="email">
-          <p id="email-error" class="error" role="alert" hidden></p>
-        </div>
-
-        <div class="field">
-          <label for="subject">Subject <span aria-hidden="true">*</span></label>
-          <select id="subject" name="subject" required aria-required="true"
-                  aria-describedby="subject-error">
-            <option value="">Choose a topic…</option>
-            <option value="hobbies">My hobbies</option>
-            <option value="work">Working together</option>
-            <option value="other">Other</option>
-          </select>
-          <p id="subject-error" class="error" role="alert" hidden></p>
-        </div>
-
-        <div class="field">
-          <label for="message">Message <span aria-hidden="true">*</span></label>
-          <textarea id="message" name="message" rows="6" maxlength="500" required
-                    aria-required="true"
-                    aria-describedby="message-error message-count"></textarea>
-          <p id="message-count" class="hint" aria-live="polite">0 / 500</p>
-          <p id="message-error" class="error" role="alert" hidden></p>
-        </div>
-
-        <button type="submit">Send message</button>
-        <p id="form-status" role="status" aria-live="polite"></p>
-      </form>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <p>© 2026 Robel. Built with accessibility in mind.</p>
-  </footer>
-
-  <script src="main.js" defer></script>
-</body>
-  <!DOCTYPE html>
-<html lang="en">
-<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Photo Gallery</title>
+    <title>Class Website & Photo Gallery</title>
     <style>
-        /* General Page Styling */
+        /* --- General Page Styling --- */
+        html {
+            scroll-behavior: smooth; /* Makes the button scroll smoothly to the gallery */
+        }
+        
         body {
             font-family: Arial, sans-serif;
             margin: 0;
@@ -137,36 +18,63 @@
             color: #333;
         }
 
-        header {
-            background-color: #222;
-            color: white;
+        /* --- Main Homepage Section --- */
+        .hero-section {
             text-align: center;
-            padding: 1rem 0;
-            position: relative;
+            padding: 80px 20px;
+            background-color: #fff;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
         }
 
-        header a {
-            color: #fff;
-            text-decoration: none;
-            position: absolute;
-            left: 20px;
-            top: 50%;
-            transform: translateY(-50%);
+        .hero-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .hero-section p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        /* --- Gallery Button Styling --- */
+        .gallery-btn {
+            display: inline-block;
+            background-color: #222;
+            color: #ffffff;
+            padding: 15px 30px;
+            font-size: 18px;
             font-weight: bold;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
         }
 
-        header a:hover {
-            text-decoration: underline;
+        .gallery-btn:hover {
+            background-color: #444;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
         }
 
-        /* Gallery Grid Layout */
+        /* --- Photo Gallery Grid --- */
+        .gallery-section {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            color: #222;
+        }
+
         .gallery-container {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             gap: 15px;
-            padding: 20px;
-            max-width: 1200px;
-            margin: 0 auto;
         }
 
         .gallery-item {
@@ -190,7 +98,7 @@
             transform: scale(1.05);
         }
 
-        /* Lightbox Modal */
+        /* --- Lightbox Modal --- */
         .lightbox {
             display: none;
             position: fixed;
@@ -208,6 +116,7 @@
             max-width: 90%;
             max-height: 90%;
             border-radius: 4px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.1);
         }
 
         .close-btn {
@@ -218,82 +127,97 @@
             font-size: 40px;
             font-weight: bold;
             cursor: pointer;
+            transition: color 0.2s;
         }
 
         .close-btn:hover {
             color: #bbb;
         }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #222;
+            color: #fff;
+            margin-top: 40px;
+        }
     </style>
 </head>
 <body>
 
-    <header>
-        <a href="index.html">&larr; Back to Home</a>
-        <h1>Photo Gallery</h1>
-    </header>
-
-    <main class="gallery-container">
-        <!-- Replace 'image1.jpg', 'image2.jpg' etc., with your actual file names -->
+    <!-- 1. MAIN HOMEPAGE SECTION -->
+    <section class="hero-section">
+        <h1>Welcome to Our Class Website</h1>
+        <p>This is where your main class content will go.</p>
         
-        <!-- Image 1: Skull Knight Manga -->
-        <div class="gallery-item" onclick="openLightbox('images/image1.jpg')">
-            <img src="images/image1.jpg" alt="Manga Art">
-        </div>
+        <!-- The Button -->
+        <a href="#gallery" class="gallery-btn">View Photo Gallery 📸</a>
+    </section>
 
-        <!-- Image 2: Manga Horror Faces -->
-        <div class="gallery-item" onclick="openLightbox('images/image2.jpg')">
-            <img src="images/image2.jpg" alt="Horror Manga">
+    <!-- 2. PHOTO GALLERY SECTION -->
+    <section id="gallery" class="gallery-section">
+        <h2 class="gallery-title">Photo Gallery</h2>
+        
+        <div class="gallery-container">
+            <!-- Make sure your images are inside an "images" folder and named correctly! -->
+            
+            <!-- Image 1 -->
+            <div class="gallery-item" onclick="openLightbox('images/image1.jpg')">
+                <img src="images/image1.jpg" alt="Manga Art">
+            </div>
+            <!-- Image 2 -->
+            <div class="gallery-item" onclick="openLightbox('images/image2.jpg')">
+                <img src="images/image2.jpg" alt="Horror Manga">
+            </div>
+            <!-- Image 3 -->
+            <div class="gallery-item" onclick="openLightbox('images/image3.jpg')">
+                <img src="images/image3.jpg" alt="Space Invader Street Art">
+            </div>
+            <!-- Image 4 -->
+            <div class="gallery-item" onclick="openLightbox('images/image4.jpg')">
+                <img src="images/image4.jpg" alt="Graffiti Wall">
+            </div>
+            <!-- Image 5 -->
+            <div class="gallery-item" onclick="openLightbox('images/image5.jpg')">
+                <img src="images/image5.jpg" alt="Street Wall Graffiti">
+            </div>
+            <!-- Image 6 -->
+            <div class="gallery-item" onclick="openLightbox('images/image6.jpg')">
+                <img src="images/image6.jpg" alt="Stencil Art">
+            </div>
+            <!-- Image 7 -->
+            <div class="gallery-item" onclick="openLightbox('images/image7.jpg')">
+                <img src="images/image7.jpg" alt="Face Stencil">
+            </div>
+            <!-- Image 8 -->
+            <div class="gallery-item" onclick="openLightbox('images/image8.jpg')">
+                <img src="images/image8.jpg" alt="Pixel Aliens">
+            </div>
+            <!-- Image 9 -->
+            <div class="gallery-item" onclick="openLightbox('images/image9.jpg')">
+                <img src="images/image9.jpg" alt="Chariot Mural">
+            </div>
+            <!-- Image 10 -->
+            <div class="gallery-item" onclick="openLightbox('images/image10.jpg')">
+                <img src="images/image10.jpg" alt="Brick Wall Graffiti">
+            </div>
         </div>
+    </section>
 
-        <!-- Image 3: Space Invader Mosaic -->
-        <div class="gallery-item" onclick="openLightbox('images/image3.jpg')">
-            <img src="images/image3.jpg" alt="Space Invader Street Art">
-        </div>
-
-        <!-- Image 4: Tasmanian Devil Graffiti -->
-        <div class="gallery-item" onclick="openLightbox('images/image4.jpg')">
-            <img src="images/image4.jpg" alt="Graffiti Wall">
-        </div>
-
-        <!-- Image 5: Street Wall Graffiti -->
-        <div class="gallery-item" onclick="openLightbox('images/image5.jpg')">
-            <img src="images/image5.jpg" alt="Street Wall Graffiti">
-        </div>
-
-        <!-- Image 6: Stencil Boy -->
-        <div class="gallery-item" onclick="openLightbox('images/image6.jpg')">
-            <img src="images/image6.jpg" alt="Stencil Art">
-        </div>
-
-        <!-- Image 7: Stencil Face -->
-        <div class="gallery-item" onclick="openLightbox('images/image7.jpg')">
-            <img src="images/image7.jpg" alt="Face Stencil">
-        </div>
-
-        <!-- Image 8: Pixel Aliens -->
-        <div class="gallery-item" onclick="openLightbox('images/image8.jpg')">
-            <img src="images/image8.jpg" alt="Pixel Aliens">
-        </div>
-
-        <!-- Image 9: Chariot Shutter -->
-        <div class="gallery-item" onclick="openLightbox('images/image9.jpg')">
-            <img src="images/image9.jpg" alt="Chariot Mural">
-        </div>
-
-        <!-- Image 10: Brick Wall Graffiti -->
-        <div class="gallery-item" onclick="openLightbox('images/image10.jpg')">
-            <img src="images/image10.jpg" alt="Brick Wall Graffiti">
-        </div>
-    </main>
-
-    <!-- Lightbox Container -->
+    <!-- 3. LIGHTBOX MODAL (Hidden by default) -->
     <div id="lightbox" class="lightbox" onclick="closeLightbox()">
         <span class="close-btn">&times;</span>
-        <img class="lightbox-content" id="lightbox-img" src="">
+        <img class="lightbox-content" id="lightbox-img" src="" alt="Enlarged Photo">
     </div>
 
+    <!-- 4. FOOTER -->
+    <footer>
+        <p>&copy; 2024 Class Website. All rights reserved.</p>
+    </footer>
+
+    <!-- 5. JAVASCRIPT FOR LIGHTBOX -->
     <script>
-        // JavaScript for the Lightbox effect
         function openLightbox(imageSrc) {
             document.getElementById('lightbox').style.display = 'flex';
             document.getElementById('lightbox-img').src = imageSrc;
@@ -305,5 +229,4 @@
     </script>
 
 </body>
-</html>
 </html>
