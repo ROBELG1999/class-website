@@ -1,124 +1,253 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Robel — Home</title>
-  <meta name="description" content="Personal site of Robel: street art, manga, games, music. Dark mode, accessibility first.">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STREET & INK | Urban Decay</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Eater&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- ============ HEADER / NAV ============ -->
-  <header class="site-header">
-    <a class="brand" href="index.html">Robel</a>
+    <!-- HEADER -->
+    <header>
+        <div class="logo"><a href="#home">STREET & INK</a></div>
+        <nav>
+            <ul>
+                <li><a href="#home" data-page="home">Home</a></li>
+                <li><a href="#archive" data-page="archive">Archive</a></li>
+                <li><a href="#hobbies" data-page="hobbies">Hobbies</a></li>
+                <li><a href="#about" data-page="about">About</a></li>
+            </ul>
+        </nav>
+    </header>
 
-    <button
-      id="nav-toggle"
-      class="nav-toggle"
-      aria-expanded="false"
-      aria-controls="primary-nav"
-      aria-label="Open navigation menu"
-      type="button">
-      <span class="nav-toggle__bars" aria-hidden="true"></span>
-    </button>
+    <!-- THE JAVASCRIPT WILL INJECT THE PAGES HERE -->
+    <main id="app-container"></main>
 
-    <nav id="primary-nav" class="primary-nav" aria-label="Main">
-      <ul>
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="exercises.html">Exercises</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+    <!-- FOOTER -->
+    <footer>
+        <p>STREET & INK</p>
+    </footer>
 
-  <main>
-    <!-- ============ HERO ============ -->
-    <section class="hero" aria-labelledby="hero-heading">
-      <h1 id="hero-heading">Robel's Gallery</h1>
-      <p>
-        Street art, manga, games, and music — a personal collection built for
-        <strong>dark mode only</strong> and made to work with keyboard and screen
-        readers.
-      </p>
-    </section>
+    <!-- BACK TO TOP BUTTON -->
+    <button id="back-to-top" title="Go to top">↑</button>
 
-    <!-- ============ GALLERY ============ -->
-    <section class="gallery" aria-labelledby="gallery-heading">
-      <h2 id="gallery-heading">Interests</h2>
-      <ul>
-        <li>
-          <h3>Street Art</h3>
-          <p>Pixel‑art mosaics, stencils, painted walls.</p>
-        </li>
-        <li>
-          <h3>Manga</h3>
-          <p>Bold black‑and‑white linework, dark stories.</p>
-        </li>
-        <li>
-          <h3>Games &amp; Music</h3>
-          <p>Two ways to relax after a long day.</p>
-        </li>
-      </ul>
-    </section>
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        /* ==========================================
+           1. DATA FOR THE IMAGE GALLERY
+           ========================================== */
+        const galleryImages = [
+            { src: 'images/berserk.jpg', category: 'Dark Fantasy', title: 'Ink & Armor', classes: 'item-hero' },
+            { src: 'images/triptych.jpg', category: 'Surrealism', title: 'The Triptych', classes: 'item-wide' },
+            { src: 'images/eyes-mural.jpg', category: 'Mural', title: 'The Observer', classes: 'item-wide' },
+            { src: 'images/space-invader.jpg', category: 'Mosaic', title: 'Invader', classes: '' },
+            { src: 'images/dice-devil.jpg', category: 'Graffiti', title: 'Roll the Dice', classes: '' },
+            { src: 'images/graffiti-wall.jpg', category: 'Tags', title: 'Urban Texture', classes: 'item-wide' },
+            { src: 'images/stencil-girl.jpg', category: 'Stencil', title: 'Spray Queen', classes: 'item-tall' },
+            { src: 'images/sunglasses-face.jpg', category: 'Street Art', title: 'Too Cool', classes: 'item-tall' },
+            { src: 'images/pixel-aliens.jpg', category: 'Mosaic', title: 'Close Encounters', classes: '' },
+            { src: 'images/roman-chariot.jpg', category: 'Mural', title: 'Centurion', classes: 'item-wide' },
+            { src: 'images/music-note.jpg', category: 'Stencil', title: 'Dripping Note', classes: 'item-tall' },
+            { src: 'images/suk-shutter.jpg', category: 'Tagging', title: 'SUK', classes: 'item-tall' },
+            { src: 'images/white-face.jpg', category: 'Character', title: 'The Creeper', classes: 'item-tall' },
+            { src: 'images/demon-door.jpg', category: 'Street Art', title: "Demon's Door", classes: 'item-wide' }
+        ];
 
-    <!-- ============ GITHUB CARD (BONUS API) ============ -->
-    <section id="github-card" aria-labelledby="github-heading">
-      <h2 id="github-heading">Latest from GitHub</h2>
-      <div id="github-content" role="status" aria-live="polite">Loading…</div>
-    </section>
+        const backgroundImages = [
+            'images/berserk.jpg',
+            'images/eyes-mural.jpg', 
+            'images/demon-door.jpg',
+            'images/suk-shutter.jpg',
+            'images/roman-chariot.jpg'
+        ];
 
-    <!-- ============ CONTACT FORM ============ -->
-    <section id="contact" class="contact" aria-labelledby="contact-heading">
-      <h2 id="contact-heading">Contact</h2>
+        /* ==========================================
+           2. PAGE TEMPLATES
+           ========================================== */
+        const pages = {
+            home: `
+                <section class="hero" id="dynamic-hero">
+                    <div class="hero-content">
+                        <h1>URBAN<br>DECAY</h1>
+                        <p>Exploring the gritty intersection of street culture and raw art. A rotating canvas of the city's underbelly.</p>
+                    </div>
+                </section>
+                <div style="padding: 5rem 5%; text-align: center; min-height: 50vh;">
+                    <h2>WELCOME TO THE UNDERGROUND</h2>
+                    <p style="color: #888; margin-bottom: 2rem;">Use the navigation above to explore the archive, my hobbies, or read about me.</p>
+                    <a href="#archive" style="display: inline-block; padding: 1rem 2rem; border: 2px solid var(--accent-color); color: var(--accent-color); font-weight: bold; text-transform: uppercase; letter-spacing: 2px;">Enter Archive</a>
+                </div>
+            `,
+            archive: `
+                <section id="archive" class="gallery-container">
+                    <div class="section-title">
+                        <h2>THE ARCHIVE</h2>
+                    </div>
+                    <div class="grid" id="gallery-grid"></div>
+                </section>
+            `,
+            hobbies: `
+                <section id="hobbies" class="hobbies-container">
+                    <div class="section-title">
+                        <h2>THE OBSESSIONS</h2>
+                    </div>
+                    <p style="color: #888; margin-top: -1rem; margin-bottom: 2rem;">The fuel behind the chaos.</p>
 
-      <form id="contact-form" novalidate>
-        <div class="field">
-          <label for="name">Name <span aria-hidden="true">*</span></label>
-          <input id="name" name="name" type="text" required aria-required="true"
-                 aria-describedby="name-error" autocomplete="name">
-          <p id="name-error" class="error" role="alert" hidden></p>
-        </div>
+                    <div class="hobbies-grid">
+                        <div class="hobby-card" data-number="1">
+                            <h3>STREET HUNTING</h3>
+                            <p>I love graffiti and hunting for the good shit. Whether it's a massive, intricate mural, a hidden pixel mosaic, or a raw, dripping tag in a dark alley—I'm always looking for the next piece of urban decay to document.</p>
+                        </div>
+                        <div class="hobby-card" data-number="2">
+                            <h3>SONIC VIOLENCE</h3>
+                            <p>My soundtrack is loud and heavy. I thrive on <strong>Heavy Metal, Black Metal, Old School Hip-Hop, Rap, Electronic/EDM/Rave, and Grunge.</strong> The heavier the distortion and the harder the beat, the better. It’s the noise that keeps the creative engine running.</p>
+                        </div>
+                        <div class="hobby-card" data-number="3">
+                            <h3>DIGITAL OVERLOAD</h3>
+                            <p>I love all tech and videogames. From building PCs to exploring vast digital worlds, I am a total tech junkie. Whether it's analyzing the latest hardware or getting lost in a brutal, atmospheric game, I am always plugged in.</p>
+                        </div>
+                    </div>
+                </section>
+            `,
+            about: `
+                <main class="about-container">
+                    <div class="about-header">
+                        <h1>THE ARCHITECT</h1>
+                    </div>
+                    <div class="about-content">
+                        <p>Welcome to <strong>STREET & INK</strong>. I'm an independent digital archivist, street art hunter, and tech enthusiast driven by a love for the raw and the chaotic.</p>
+                        <p>This project was born out of a desire to document the visual noise of the city. I spend my free time exploring alleyways, abandoned buildings, and underpasses looking for <strong>graffiti, stencils, and mosaics</strong> that most people walk right past. The streets are a constantly changing gallery, and I built this site to preserve those fleeting moments before the city paints over them.</p>
+                        <p>When I'm not out hunting for tags, you can find me deep in the world of dark fantasy manga (like <em>Berserk</em>), analyzing high-contrast ink work, or building PCs and playing atmospheric video games.</p>
+                        <p>My soundtrack consists entirely of <strong>Heavy Metal, Black Metal, Old School Hip-Hop, Rap, and Grunge</strong>. The heavier the distortion, the better. That same aggressive, unpolished energy is exactly what I try to capture in the photography showcased in the Archive.</p>
+                        <p style="margin-bottom: 0; text-align: right; font-family: var(--font-display); color: var(--text-main); font-size: 1.5rem;">— ROBEL</p>
+                    </div>
+                </main>
+            `
+        };
 
-        <div class="field">
-          <label for="email">Email <span aria-hidden="true">*</span></label>
-          <input id="email" name="email" type="email" required aria-required="true"
-                 aria-describedby="email-error" autocomplete="email">
-          <p id="email-error" class="error" role="alert" hidden></p>
-        </div>
+        /* ==========================================
+           3. ROUTING & PAGE LOADING
+           ========================================== */
+        const appContainer = document.getElementById('app-container');
+        const topBtn = document.getElementById('back-to-top');
+        let backgroundInterval;
 
-        <div class="field">
-          <label for="subject">Subject <span aria-hidden="true">*</span></label>
-          <select id="subject" name="subject" required aria-required="true"
-                  aria-describedby="subject-error">
-            <option value="">Choose a topic…</option>
-            <option value="hobbies">My hobbies</option>
-            <option value="work">Working together</option>
-            <option value="other">Other</option>
-          </select>
-          <p id="subject-error" class="error" role="alert" hidden></p>
-        </div>
+        function loadPage() {
+            let hash = window.location.hash.replace('#', '') || 'home';
+            if (!pages[hash]) hash = 'home';
+            
+            // Inject HTML
+            appContainer.innerHTML = pages[hash];
 
-        <div class="field">
-          <label for="message">Message <span aria-hidden="true">*</span></label>
-          <textarea id="message" name="message" rows="6" maxlength="500" required
-                    aria-required="true"
-                    aria-describedby="message-error message-count"></textarea>
-          <p id="message-count" class="hint" aria-live="polite">0 / 500</p>
-          <p id="message-error" class="error" role="alert" hidden></p>
-        </div>
+            // Update Nav Active State
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${hash}`) {
+                    link.classList.add('active');
+                }
+            });
 
-        <button type="submit">Send message</button>
-        <p id="form-status" role="status" aria-live="polite"></p>
-      </form>
-    </section>
-  </main>
+            // Reset Scroll and Button
+            clearInterval(backgroundInterval);
+            topBtn.classList.remove('show');
+            window.scrollTo(0, 0);
 
-  <footer class="site-footer">
-    <p>© 2026 Robel. Built with accessibility in mind.</p>
-  </footer>
+            // Initialize specific page features
+            if (hash === 'home') {
+                startBackgroundRotation();
+            } else if (hash === 'archive') {
+                buildGallery();
+            }
+        }
 
-  <script src="main.js" defer></script>
+        /* ==========================================
+           4. PAGE SPECIFIC FUNCTIONS
+           ========================================== */
+        function buildGallery() {
+            const galleryGrid = document.getElementById('gallery-grid');
+            if (!galleryGrid) return; 
+            
+            let galleryHTML = '';
+            galleryImages.forEach(image => {
+                galleryHTML += `
+                    <div class="grid-item ${image.classes}">
+                        <img src="${image.src}" alt="${image.title}" loading="lazy">
+                        <div class="overlay">
+                            <span>${image.category}</span>
+                            <h3>${image.title}</h3>
+                        </div>
+                    </div>
+                `;
+            });
+            galleryGrid.innerHTML = galleryHTML;
+
+            // Add scroll listener to the gallery container specifically
+            const galleryContainer = document.querySelector('.gallery-container');
+            if (galleryContainer) {
+                galleryContainer.addEventListener('scroll', handleScroll);
+            }
+        }
+
+        function startBackgroundRotation() {
+            const heroSection = document.getElementById('dynamic-hero');
+            if (!heroSection) return; 
+            let currentImageIndex = 0;
+            
+            function changeBackground() {
+                heroSection.style.backgroundImage = `url('${backgroundImages[currentImageIndex]}')`;
+                currentImageIndex = (currentImageIndex + 1) % backgroundImages.length;
+            }
+            changeBackground(); 
+            backgroundInterval = setInterval(changeBackground, 4000); 
+        }
+
+        /* ==========================================
+           5. BACK TO TOP BUTTON LOGIC
+           ========================================== */
+        function handleScroll() {
+            // Check window scroll (for Home, Hobbies, About)
+            let windowScroll = window.scrollY;
+            
+            // Check gallery scroll (for Archive)
+            const galleryContainer = document.querySelector('.gallery-container');
+            let galleryScroll = galleryContainer ? galleryContainer.scrollTop : 0;
+
+            // If either is scrolled down more than 300px, show the button
+            if (windowScroll > 300 || galleryScroll > 300) {
+                topBtn.classList.add('show');
+            } else {
+                topBtn.classList.remove('show');
+            }
+        }
+
+        // Listen to window scroll
+        window.addEventListener('scroll', handleScroll);
+
+        // Button Click Action
+        topBtn.addEventListener('click', () => {
+            // Smooth scroll main window
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Smooth scroll gallery container if it exists
+            const galleryContainer = document.querySelector('.gallery-container');
+            if (galleryContainer) {
+                galleryContainer.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+
+        /* ==========================================
+           6. INITIALIZATION
+           ========================================== */
+        window.addEventListener('hashchange', loadPage);
+        window.addEventListener('DOMContentLoaded', loadPage);
+    </script>
 </body>
 </html>
