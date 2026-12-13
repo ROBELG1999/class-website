@@ -16,7 +16,6 @@ and screen‑reader friendly — from the first pixel to the last interaction.
 - **Keyboard‑first interactions** — everything works with <kbd>Tab</kbd>, <kbd>Enter</kbd>, <kbd>Space</kbd>, and <kbd>Esc</kbd>. No mouse required.
 - **Responsive mobile nav** — a hamburger toggle that expands/collapses the menu without a page reload.
 - **Accessible contact form** — inline, screen‑reader‑announced error messages (no `alert()` popups), live character counter, and automatic focus on the first invalid field.
-- **Live GitHub card** — powered by the public GitHub REST API via `fetch()`, with graceful error handling and a fallback link.
 - **Reduced‑motion support** — respects `prefers-reduced-motion` for users who need it.
 
 ---
@@ -35,4 +34,20 @@ No bundlers, no dependencies. Open the file and it runs.
 ---
 
 ## 📁 File Structure
+
+```
+index.html        Home page: hero + photo gallery with filters and a lightbox
+about.html        About page + accessible contact form with validation
+exercises.html    Index of every class exercise in this project
+photos.html       First gallery exercise (simple grid + lightbox)
+street-ink.html   Single page site with hash routing (Street & Ink)
+
+style.css         Shared styles for about.html and exercises.html
+street-ink.css    Styles for street-ink.html
+main.js           Shared behaviour: mobile nav toggle + missing photo fallback
+
+images/           Photos. Missing photos fall back to images/placeholder.svg
+```
+
+All pages open directly in a browser. No install and no build step.
 

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robel — Class Exercises</title>
+  <meta name="description" content="The class exercises in this project: the home gallery, the photo gallery, the Street &amp; Ink page, and the about page with its contact form.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============ HEADER / NAV ============ -->
+  <header class="site-header">
+    <a class="brand" href="index.html">Robel</a>
+
+    <button
+      id="nav-toggle"
+      class="nav-toggle"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+      aria-label="Open navigation menu"
+      type="button">
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+    </button>
+
+    <nav id="primary-nav" class="primary-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="exercises.html" aria-current="page">Exercises</a></li>
+        <li><a href="about.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section aria-labelledby="exercises-heading">
+      <h1 id="exercises-heading">Class Exercises</h1>
+      <p>
+        Each page in this project is one exercise from the class. All of them
+        run on plain HTML, CSS and JavaScript, with no build step.
+      </p>
+
+      <ul class="exercise-list">
+        <li>
+          <a href="index.html">Home and photo gallery</a>
+          <p>
+            A hero section and a photo grid with category filters and a
+            lightbox that closes with <kbd>Esc</kbd>.
+          </p>
+        </li>
+        <li>
+          <a href="photos.html">Photo gallery</a>
+          <p>
+            The first gallery exercise: a simple grid where each photo opens
+            larger in a lightbox.
+          </p>
+        </li>
+        <li>
+          <a href="street-ink.html">Street &amp; Ink</a>
+          <p>
+            A single page site with a fixed header, hash routing, a
+            scrollable archive, hobby cards and a rotating hero background.
+          </p>
+        </li>
+        <li>
+          <a href="about.html">About and contact</a>
+          <p>
+            An accessible page: semantic landmarks, a mobile nav toggle and a
+            contact form with inline errors, a character counter and focus
+            management.
+          </p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Robel. Built with accessibility in mind.</p>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
